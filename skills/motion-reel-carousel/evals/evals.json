@@ -1,0 +1,26 @@
+{
+  "scenarios": [
+    {
+      "name": "minimum-viable-reel",
+      "description": "5-slide reel covering hero + problem + shift + showpiece + CTA.",
+      "input": "Make a motion reel carousel about: 'You're hiring wrong. Most agencies hire humans for jobs Claude does in 30 seconds.' Include a terminal demo.",
+      "expect": {
+        "folder": "~/path/to/your/content/Carousels/Reels/youre-hiring-wrong/",
+        "files": ["reel.mp4", "cover.png"],
+        "slideCount": 5,
+        "duration_sec_approx": 16
+      }
+    },
+    {
+      "name": "full-showcase-reel",
+      "description": "7-slide reel exercising multiple archetypes including a comparison and chart-bars.",
+      "input": "Turn my carousel idea into a reel: 7 slides, hero + comparison + quote + data-flow + feature + chart-bars + CTA. Topic: 'The real cost of skipping AI'.",
+      "expect": {
+        "slideCount": 7,
+        "includesShowpiece": true,
+        "surfaceAlternation": true,
+        "duration_sec_approx": 22
+      }
+    }
+  ]
+}

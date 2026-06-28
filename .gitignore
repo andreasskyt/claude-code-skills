@@ -1,0 +1,28 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Secrets / credentials
+.credentials
+secrets.env
+*.env
+*.env.local
+
+# Node
+node_modules/
+npm-debug.log*
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# Caches
+.cache/
+*.cache
+
+# OS
+Thumbs.db

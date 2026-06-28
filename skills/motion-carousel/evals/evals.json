@@ -1,0 +1,36 @@
+{
+  "scenarios": [
+    {
+      "name": "hero-only",
+      "description": "Smallest valid input — single hero slide with underline. Smoke test for the pipeline.",
+      "input": "Make me a single-slide motion carousel. Hook: 'You're doing it wrong.' Underline the word 'wrong'.",
+      "expect": {
+        "folder": "~/path/to/your/content/Carousels/youre-doing-it-wrong/",
+        "files": ["carousel.html", "profile.png", "slide_1.mp4", "slide_1.png"],
+        "slideCount": 1
+      }
+    },
+    {
+      "name": "terminal-demo",
+      "description": "Two-slide carousel validating the showpiece: hero + terminal-demo.",
+      "input": "Motion carousel: Slide 1 = hero 'Stop paying editors.', Slide 2 = terminal demo of `npm install @anthropic-ai/claude-code` taking 2 seconds.",
+      "expect": {
+        "slideCount": 2,
+        "slideTypes": ["hero", "terminal-demo"],
+        "surfaces": ["gradient", "gradient"]
+      }
+    },
+    {
+      "name": "full-7-slide",
+      "description": "Full SKYT arc with at least one showpiece and proper surface rhythm.",
+      "input": "Make a 7-slide motion carousel about how SKYT built a CEO dashboard in 4 hours using Supabase + Notion + Claude. Include a data-flow slide visualizing the integration. Follow the standard SKYT arc.",
+      "expect": {
+        "slideCount": 7,
+        "includesShowpiece": true,
+        "surfaceAlternation": true,
+        "firstSlideType": "hero",
+        "lastSlideType": "cta"
+      }
+    }
+  ]
+}

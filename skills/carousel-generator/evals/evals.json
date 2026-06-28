@@ -1,0 +1,26 @@
+{
+  "skill_name": "carousel-generator",
+  "evals": [
+    {
+      "id": 1,
+      "name": "topic-prompt-n8n",
+      "prompt": "Make me a SKYT carousel about why most agencies fail at implementing n8n automations. Focus on the common pitfalls and how SKYT does it differently.",
+      "expected_output": "A single HTML file with 5-7 slides wrapped in an IG preview frame, using SKYT brand colors (primary #303b2f green, secondary gold #BCAC8B, warm off-white, near-black), Poppins font, @yourhandle handle on CTA slide. Copy should be Hormozi-style punchy — bold claims, specifics, short sentences.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "transcript-to-carousel",
+      "prompt": "Turn this video transcript into a SKYT carousel. Pull out the 5 strongest insights and structure them as a swipeable post.",
+      "expected_output": "5-7 slide carousel where each slide reflects a specific insight from the transcript. SKYT brand throughout. Headline slide stops the scroll with a specific claim, CTA slide has one clear action + @yourhandle.",
+      "files": ["sample_transcript.txt"]
+    },
+    {
+      "id": 3,
+      "name": "reference-screenshot-remix",
+      "prompt": "Here's a carousel I liked from Alex Hormozi. Make something with the same structure but about SKYT's AI video editing pipeline.",
+      "expected_output": "Carousel that matches the structural pattern of the reference (same slide count, same sequence of hook → problem → solution → proof → CTA or whatever the reference uses) but with SKYT brand colors and fonts — never copying the reference's visual style.",
+      "files": ["reference_carousel.jpg"]
+    }
+  ]
+}

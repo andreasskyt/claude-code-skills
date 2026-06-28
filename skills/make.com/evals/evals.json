@@ -1,0 +1,35 @@
+{
+  "skill_name": "make.com",
+  "evals": [
+    {
+      "id": 0,
+      "prompt": "My SKYT SYSTEMS Make scenario keeps failing. I need to see what's going wrong in the execution logs.",
+      "expected_output": "Claude uses the skill, looks up SKYT SYSTEMS zone+teamId from the account map, asks which specific scenario if not named, then provides the curl command or runs it to pull the last 15 logs and explains any status==3 errors found.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "prompt": "I need to see all the scenarios in my DenWay Make account.",
+      "expected_output": "Claude uses the skill, resolves DenWay to zone=eu2 + teamId=890104 from the account map, and runs the list-scenarios curl command, returning the scenario names and their active/inactive status.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "What modules are in scenario 12345 in my JAE Consulting account?",
+      "expected_output": "Claude uses the skill, resolves JAE Consulting to zone=eu2, runs GET /scenarios/12345/blueprint, and explains the module flow including any router branches.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Turn off my scenario 99999 — it's spamming our Slack.",
+      "expected_output": "Claude uses the skill, asks which account if not specified (since only the scenario ID was given), then after confirmation presents the stop curl command and asks for explicit yes before executing.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "/make.com",
+      "expected_output": "Claude uses the skill and asks Andreas which account and what action he wants to take, offering the account names from the table.",
+      "files": []
+    }
+  ]
+}

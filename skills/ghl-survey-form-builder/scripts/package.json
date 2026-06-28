@@ -1,0 +1,13 @@
+{
+  "name": "ghl-survey-form-builder",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Playwright toolkit for editing GHL survey/form builders",
+  "type": "commonjs",
+  "scripts": {
+    "save-session": "node save-session.js"
+  },
+  "dependencies": {
+    "playwright": "^1.49.0"
+  }
+}

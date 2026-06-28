@@ -1,0 +1,158 @@
+/* ============================================================
+   tokens.css — THE single source of truth for all styling.
+   No raw hex / px / durations live anywhere else in the app.
+
+   Layering:  primitives → semantic → brand
+     - primitives : raw scales (neutrals, spacing, radius, type, motion)
+     - semantic   : meaning-named vars the UI actually uses (--bg, --text…)
+     - brand      : tenant-overridable accent layer (set at runtime; see
+                    references/multitenancy.md)
+
+   Tailwind maps utilities onto these vars (see bottom of this file),
+   so components only ever touch utilities like `bg-surface`, never #hex.
+   ============================================================ */
+
+:root {
+  /* ---------- Brand (OVERRIDDEN PER TENANT AT RUNTIME) ---------- */
+  --brand-50:  #eef4ff;
+  --brand-100: #d9e6ff;
+  --brand-300: #8fb6ff;
+  --brand-500: #4f8cff;   /* primary action / active state */
+  --brand-600: #3b6fd4;   /* hover / pressed */
+  --brand-700: #2f59ab;
+  --brand-foreground: #ffffff;   /* text/icon on a brand surface */
+
+  /* ---------- Neutral primitives ---------- */
+  --neutral-0:   #ffffff;
+  --neutral-50:  #f7f8fa;
+  --neutral-100: #eef0f3;
+  --neutral-200: #e2e5ea;
+  --neutral-300: #cbd0d8;
+  --neutral-500: #6b7280;
+  --neutral-700: #374151;
+  --neutral-900: #0b0d10;
+
+  /* ---------- Semantic (what the UI references) ---------- */
+  --bg:          var(--neutral-50);   /* app background      */
+  --surface:     var(--neutral-0);    /* cards / panels      */
+  --surface-2:   var(--neutral-100);  /* raised / hover      */
+  --border:      var(--neutral-200);  /* hairlines           */
+  --text:        var(--neutral-900);  /* primary text        */
+  --text-muted:  var(--neutral-500);  /* secondary text      */
+  --text-subtle: var(--neutral-300);  /* captions / disabled */
+
+  --positive: #1f9d6b;
+  --negative: #d6553f;
+  --warning:  #c98a1e;
+  --info:     var(--brand-500);
+
+  /* ---------- Spacing (8px base, t-shirt scale) ---------- */
+  --space-0:  0;
+  --space-1:  0.25rem;   /*  4px */
+  --space-2:  0.5rem;    /*  8px */
+  --space-3:  0.75rem;   /* 12px */
+  --space-4:  1rem;      /* 16px */
+  --space-5:  1.5rem;    /* 24px */
+  --space-6:  2rem;      /* 32px */
+  --space-7:  3rem;      /* 48px */
+  --space-8:  4rem;      /* 64px */
+
+  /* ---------- Radius ---------- */
+  --radius-sm:   4px;
+  --radius-md:   8px;    /* controls          */
+  --radius-lg:   12px;   /* cards             */
+  --radius-full: 9999px; /* pills / avatars   */
+
+  /* ---------- Typography ---------- */
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "Geist Mono", "JetBrains Mono", ui-monospace, monospace;
+
+  --text-xs:   0.75rem;   /* 12px */
+  --text-sm:   0.875rem;  /* 14px */
+  --text-base: 1rem;      /* 16px */
+  --text-lg:   1.125rem;  /* 18px */
+  --text-xl:   1.5rem;    /* 24px */
+  --text-2xl:  2rem;      /* 32px */
+
+  --weight-normal:   400;
+  --weight-medium:   500;
+  --weight-semibold: 600;
+  --leading-tight:   1.2;
+  --leading-normal:  1.5;
+
+  /* ---------- Shadow / elevation ---------- */
+  --shadow-sm: 0 1px 2px rgba(11, 13, 16, 0.06);
+  --shadow-md: 0 4px 12px rgba(11, 13, 16, 0.08);
+  --shadow-lg: 0 12px 32px rgba(11, 13, 16, 0.12);
+
+  /* ---------- Motion ---------- */
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 320ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-out:      cubic-bezier(0, 0, 0.2, 1);
+
+  /* ---------- Z-index scale ---------- */
+  --z-base:    0;
+  --z-sticky:  100;
+  --z-overlay: 200;
+  --z-modal:   300;
+  --z-toast:   400;
+
+  /* ---------- Layout ---------- */
+  --container-max: 1200px;
+  --sidebar-w:     260px;
+  --topbar-h:      56px;
+}
+
+/* ---------- Dark theme: override semantics only, not a parallel class set ---------- */
+[data-theme="dark"] {
+  --bg:          #0b0d10;
+  --surface:     #14171c;
+  --surface-2:   #1b1f26;
+  --border:      #262b33;
+  --text:        #e7eaee;
+  --text-muted:  #9aa3ae;
+  --text-subtle: #5b636e;
+}
+
+/* Respect user motion preference globally. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-slow: 0ms;
+  }
+}
+
+/* ============================================================
+   Tailwind mapping (tailwind.config.ts) — utilities resolve to tokens
+   ------------------------------------------------------------
+   theme: {
+     extend: {
+       colors: {
+         bg: "var(--bg)", surface: "var(--surface)",
+         "surface-2": "var(--surface-2)", border: "var(--border)",
+         text: "var(--text)", muted: "var(--text-muted)",
+         brand: { DEFAULT: "var(--brand-500)", fg: "var(--brand-foreground)",
+                  600: "var(--brand-600)" },
+         positive: "var(--positive)", negative: "var(--negative)",
+         warning: "var(--warning)", info: "var(--info)",
+       },
+       spacing: { 1:"var(--space-1)", 2:"var(--space-2)", 3:"var(--space-3)",
+                  4:"var(--space-4)", 5:"var(--space-5)", 6:"var(--space-6)",
+                  7:"var(--space-7)", 8:"var(--space-8)" },
+       borderRadius: { sm:"var(--radius-sm)", md:"var(--radius-md)",
+                       lg:"var(--radius-lg)", full:"var(--radius-full)" },
+       fontFamily: { sans:"var(--font-sans)", mono:"var(--font-mono)" },
+       boxShadow: { sm:"var(--shadow-sm)", md:"var(--shadow-md)",
+                    lg:"var(--shadow-lg)" },
+       transitionDuration: { fast:"var(--duration-fast)",
+                             base:"var(--duration-base)",
+                             slow:"var(--duration-slow)" },
+       zIndex: { sticky:"100", overlay:"200", modal:"300", toast:"400" },
+     }
+   }
+   Result: components write `bg-surface text-muted rounded-lg shadow-md
+   duration-base` — never a hex or a px. Retheme = edit this file only.
+   ============================================================ */

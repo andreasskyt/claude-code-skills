@@ -1,0 +1,14 @@
+{
+  "_doc": "History of keywords already used on own-video carousel CTAs. Each own video gets its OWN ManyChat automation (because the DM payload — the YouTube link — is different per video), so we never reuse a keyword across videos. When picking a new keyword, exclude everything in `used[]`. Append on approval. `folder` is the Carousels/ subfolder name (= the YouTube video title verbatim, with `/` and `:` replaced by `-`).",
+  "used": [
+    "SYSTEM"
+  ],
+  "history": [
+    {
+      "keyword": "SYSTEM",
+      "folder": "This AI System Increased Retention & Saves 5 Hours Every Week",
+      "video_url": "https://www.youtube.com/watch?v=afSHx8ht1oo",
+      "approved_at": "2026-04-20"
+    }
+  ]
+}
